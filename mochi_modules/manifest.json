@@ -6,7 +6,8 @@
   "entry_point": "mbjs_init_module",
   "status": "operational",
   "targets": {
-    "x86_64-windows": "./lib/mochiws_x86_64.dll"
+    "x86_64-windows": "./lib/mochiws_x86_64.dll",
+    "aarch64-linux": "./lib/mochiws_aarch64.so"
   },
   "exports": [
     "close",
@@ -16,10 +17,14 @@
     "send"
   ],
   "sources": [
-    "src/mochiws.c"
+    "src/mochiws.c",
+    "src/mochiws_portable.c"
   ],
   "headers": [
     "include/mochiws.h",
     "include/mochiws_abi.h"
-  ]
+  ],
+  "notes": {
+    "portable": "src/mochiws_portable.c: RFC 6455 over BSD sockets + OpenSSL TLS for POSIX/Linux/Android ARM"
+  }
 }
