@@ -1,0 +1,27 @@
+{
+  "name": "mochiws",
+  "version": "0.1.0",
+  "layer": "package",
+  "description": "WebSocket client + WinHTTP GET (connect/poll/send/close/httpGet)",
+  "status": "operational",
+  "entry": "./node_modules/src/index.js",
+  "layers": {
+    "js": "./node_modules/manifest.json",
+    "native": "./mochi_modules/manifest.json"
+  },
+  "abi_version": "MBC1",
+  "native_entry": "mbjs_init_module",
+  "runtime_exports": [
+    "close",
+    "connect",
+    "httpGet",
+    "poll",
+    "send"
+  ],
+  "build": {
+    "engine_include": "$ENGINE_INC",
+    "lib_dir": "./mochi_modules/lib",
+    "output": "./mochi_modules/lib/mochiws_x86_64.dll",
+    "link_libs": []
+  }
+}

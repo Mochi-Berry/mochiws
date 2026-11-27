@@ -1,0 +1,25 @@
+{
+  "layer": "native_core",
+  "name": "mochiws",
+  "version": "0.1.0",
+  "abi_version": "MBC1",
+  "entry_point": "mbjs_init_module",
+  "status": "operational",
+  "targets": {
+    "x86_64-windows": "./lib/mochiws_x86_64.dll"
+  },
+  "exports": [
+    "close",
+    "connect",
+    "httpGet",
+    "poll",
+    "send"
+  ],
+  "sources": [
+    "src/mochiws.c"
+  ],
+  "headers": [
+    "include/mochiws.h",
+    "include/mochiws_abi.h"
+  ]
+}
