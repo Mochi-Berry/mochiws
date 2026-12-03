@@ -1,0 +1,32 @@
+{
+  "name": "mochiws",
+  "version": "0.1.0",
+  "kind": "native-module",
+  "abi": "MB_ABI",
+  "entrySymbol": "mbjs_init_module",
+  "inlineC": {
+    "includeDir": "./include",
+    "headers": [
+      "mochiws.h",
+      "mochiws_abi.h"
+    ]
+  },
+  "targets": {
+    "windows-x86_64": {
+      "core": "./lib/mochiws_x86_64.dll"
+    }
+  },
+  "sources": [
+    "src/mochiws.c",
+    "src/mochiws_portable.c"
+  ],
+  "exports": [
+    "close",
+    "connect",
+    "httpGet",
+    "poll",
+    "send"
+  ],
+  "requires_native": [],
+  "abi_version": "MBC1"
+}

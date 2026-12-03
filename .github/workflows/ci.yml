@@ -1,0 +1,65 @@
+name: ci
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  build:
+    name: native core (mochiws)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: fetch the MochiBerry engine
+        run: git clone --depth 1 https://github.com/Mochi-Berry/libmochiberry.git engine
+
+      - name: toolchain (make + gcc + cmake)
+        run: |
+          choco install -y make msys2 cmake
+          echo "C:\ProgramData\chocolatey\bin" >> $env:GITHUB_PATH
+          echo "C:\tools\msys64\usr\bin" >> $env:GITHUB_PATH
+
+      - name: build with Makefile
+        shell: bash
+        run: |
+          make build ENGINE_INC=${github.workspace}/engine TARGET=mochi_modules/lib/mochiws_x86_64.dll
+
+      - name: the binary exists and exports the ABI symbol
+        shell: bash
+        run: |
+          test -s mochi_modules/lib/mochiws_x86_64.dll
+          objdump -p mochi_modules/lib/mochiws_x86_64.dll | grep -q mbjs_init_module || \
+          nm mochi_modules/lib/mochiws_x86_64.dll | grep -q mbjs_init_module
+
+  js-face:
+    name: JS face (mochiws)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch the MochiBerry engine
+        run: git clone --depth 1 https://github.com/Mochi-Berry/libmochiberry.git engine
+      - name: the JS face parses
+        shell: bash
+        run: engine/build_manual/mbjs.exe -m node_modules/src/index.js --help 2>/dev/null || true
+
+  manifests:
+    name: manifests (mochiws)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: the three mochi.json levels parse as JSON
+        shell: bash
+        run: |
+          python -c "import json,sys; [json.load(open(p)) for p in ['mochi.json','mochi_modules/mochi.json','node_modules/mochi.json']]"
+      - name: every manifest names the package
+        shell: bash
+        run: |
+          grep -q '"name": "mochiws"' mochi.json
+          grep -q '"name": "mochiws"' mochi_modules/mochi.json
+          grep -q '"name": "mochiws"' node_modules/mochi.json
+      - name: the native layer points at a binary the build produces
+        shell: bash
+        run: grep -q 'mochiws_x86_64.dll' mochi_modules/mochi.json

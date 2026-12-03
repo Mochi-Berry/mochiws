@@ -1,0 +1,211 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mochi-berry.dev/schemas/mochi.schema.json",
+  "title": "MochiBerry mochi.json",
+  "description": "Manifest for the MochiBerry runtime. Three levels: repo root (runtime config), mochi_modules/*/ (native module) and node_modules/*/ (JS package companion).",
+  "type": "object",
+  "required": [
+    "name",
+    "kind"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+"
+    },
+    "kind": {
+      "enum": [
+        "native-module",
+        "js-package",
+        "js-package-manifest",
+        "project",
+        "js_only"
+      ]
+    },
+    "runtime": {
+      "const": "mochiberry"
+    },
+    "description": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
+    },
+    "private": {
+      "type": "boolean"
+    },
+    "abi": {
+      "type": "string"
+    },
+    "abi_version": {
+      "type": "string"
+    },
+    "entrySymbol": {
+      "type": "string"
+    },
+    "entry": {
+      "type": "string"
+    },
+    "lookup": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "mochi_modules",
+          "node_modules"
+        ]
+      }
+    },
+    "modules": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "binaries": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "core"
+        ],
+        "properties": {
+          "core": {
+            "type": "string"
+          },
+          "glue": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "targets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "core"
+        ],
+        "properties": {
+          "core": {
+            "type": "string"
+          },
+          "glue": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "inlineC": {
+      "type": "object",
+      "required": [
+        "includeDir"
+      ],
+      "properties": {
+        "includeDir": {
+          "type": "string"
+        },
+        "headers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "headers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "exports": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requires_native": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "nodePolyfills": {
+      "type": "boolean"
+    },
+    "build": {
+      "type": "object",
+      "properties": {
+        "engine_include": {
+          "type": "string"
+        },
+        "lib_dir": {
+          "type": "string"
+        },
+        "output": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "link_libs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "native-module"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "abi",
+          "entrySymbol"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "js-package-manifest"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "entry",
+          "runtime"
+        ]
+      }
+    }
+  ]
+}

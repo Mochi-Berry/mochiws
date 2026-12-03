@@ -1,0 +1,29 @@
+{
+  "name": "mochiws",
+  "version": "0.1.0",
+  "kind": "native-module",
+  "runtime": "mochiberry",
+  "description": "WebSocket client + WinHTTP GET (connect/poll/send/close/httpGet)",
+  "license": "MIT",
+  "private": false,
+  "lookup": [
+    "mochi_modules",
+    "node_modules"
+  ],
+  "modules": {
+    "mochiws": "./mochi_modules"
+  },
+  "nodePolyfills": false,
+  "abi": "MB_ABI",
+  "entrySymbol": "mbjs_init_module",
+  "binaries": {
+    "windows-x86_64": {
+      "core": "./mochi_modules/lib/mochiws_x86_64.dll"
+    }
+  },
+  "build": {
+    "engine_include": "$ENGINE_INC",
+    "lib_dir": "./mochi_modules/lib",
+    "link_libs": []
+  }
+}
