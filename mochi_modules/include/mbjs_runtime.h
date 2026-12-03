@@ -97,6 +97,10 @@ static const char *mbjs_runtime_resolve(MBJSRuntime *rt)
         if (!*tab[i].slot)
             return tab[i].name;
     }
+    /* The ToCStringLen field is a bridge to MBJS_ToCStringLen2 above, not a
+       host export, so it must be wired up here rather than through the table:
+       a NULL field segfaults on the first string argument. */
+    rt->ToCStringLen = mbjs_rt_to_cstring_len;
     rt->ready = 1;
     return NULL;
 }

@@ -23,7 +23,8 @@
         "js-package",
         "js-package-manifest",
         "project",
-        "js_only"
+        "js_only",
+        "source-repo"
       ]
     },
     "runtime": {
